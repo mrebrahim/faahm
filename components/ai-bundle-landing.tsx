@@ -245,14 +245,11 @@ export async function AiBundleLanding({
             <PathCard icon={Code} month="الشهر ٣" title="Vibe Coding" outcome="تطبيق SaaS كأصل رقمي" accent="indigo" thumb={VIBE_THUMB} />
           </div>
 
-          <div className="rounded-2xl bg-gradient-to-br from-brand-500/5 to-white border-2 border-brand-500/30 p-6 sm:p-8 text-center">
-            <p className="text-lg sm:text-xl text-gray-700 italic leading-relaxed mb-4">
-              "بديت بـ n8n، بعدين AI Video، دلوقتي عندي <strong className="not-italic text-brand-700">٣ عملاء ثابتين</strong>"
+          <div className="rounded-2xl bg-gradient-to-br from-brand-500/5 to-white border-2 border-brand-500/30 p-4 sm:p-8 text-center">
+            <p className="text-base sm:text-xl text-gray-700 leading-relaxed mb-6">
+              ابدأ بالأتمتة، كمّل بالفيديو، وقفّل بتطبيقك — <strong className="text-brand-700">كل شهر مهارة جديدة تقدر تشتغل بيها</strong>
             </p>
-            <div className="text-xs text-gray-500 mb-6">
-              — أحمد خالد, القاهرة · <span className="text-amber-500">⭐⭐⭐⭐⭐</span>
-            </div>
-            <Button asChild size="lg" className="font-bold min-h-[52px]">
+            <Button asChild size="lg" className="font-bold min-h-[52px] w-full sm:w-auto">
               <Link href={CHECKOUT_HREF}>
                 ابدأ مسار الـ ٣ مصادر
                 <ArrowLeft className="w-4 h-4" />
