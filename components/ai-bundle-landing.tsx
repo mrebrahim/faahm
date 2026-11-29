@@ -175,10 +175,10 @@ export async function AiBundleLanding({
             </Link>
           </div>
 
-          {/* Stats grid — verified numbers only: 306 = students who paid
-              on faahm (office data, 28/11). No rating tile — no real source. */}
+          {/* Stats grid — verified numbers only: +300 (306 students paid
+              on faahm, office data 28/11; Karim 29/11). No rating tile — no real source. */}
           <div className="grid grid-cols-3 gap-2 sm:gap-3 max-w-2xl mx-auto text-center mt-8">
-            <TrustStat icon={Users} value="306" label="طالب اشتركوا" />
+            <TrustStat icon={Users} value="+300" label="طالب اشتركوا" />
             <TrustStat icon={Video} value="+180" label="محاضرة" />
             <TrustStat icon={Gift} value={`$${BONUS_VALUE}`} label="بونصات مجاناً" />
           </div>

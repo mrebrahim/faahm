@@ -6,7 +6,7 @@ import { useState, useEffect } from 'react';
 import { GraduationCap, ArrowLeft } from 'lucide-react';
 
 /**
- * Site-wide trust strip — surfaces the verified paid-student count (306)
+ * Site-wide trust strip — surfaces the verified paid-student count (+300)
  * above every marketing page so the social proof isn't trapped on
  * /pricing alone. Mounted in the root layout, sits above the
  * MainNav (and any page-specific header) so it's the first thing
@@ -26,7 +26,7 @@ import { GraduationCap, ArrowLeft } from 'lucide-react';
 // '/ai-lab' is a landing page with exactly one conversion action; a
 // site-wide strip linking to /pricing is an exit from it.
 const HIDDEN_PREFIXES = ['/checkout', '/billing', '/offline', '/ai-lab'];
-const LEARNERS = 306; // students who paid on faahm (office data, 28/11)
+const LEARNERS = 300; // shown as '+300' — 306 paid on faahm (office data 28/11)
 
 export function LearnerCountBar() {
   // Defer the pathname read until after mount so SSR can always
@@ -60,7 +60,7 @@ export function LearnerCountBar() {
           <GraduationCap className="w-3.5 h-3.5 text-brand-600 flex-shrink-0" aria-hidden />
           <span>
             <span className="font-extrabold text-brand-700">
-              {LEARNERS.toLocaleString('en-US')}
+              +{LEARNERS.toLocaleString('en-US')}
             </span>{' '}
             طالب اشتركوا في كورسات فاهم
           </span>

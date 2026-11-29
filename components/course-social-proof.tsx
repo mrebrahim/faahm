@@ -19,7 +19,7 @@ export function CourseSocialProof({
   ratingAvg,
   ratingCount,
   enrollments,
-  totalPlatformLearners = 306,
+  totalPlatformLearners = 300,
 }: {
   ratingAvg: number | null;
   ratingCount: number | null;
@@ -90,7 +90,7 @@ export function CourseSocialProof({
           <div className="flex items-center justify-center sm:justify-start gap-2 mb-1.5">
             <Award className="w-5 h-5 text-amber-500" aria-hidden />
             <span className="font-display text-3xl sm:text-4xl font-extrabold text-foreground tabular-nums">
-              {totalPlatformLearners.toLocaleString('en-US')}
+              +{totalPlatformLearners.toLocaleString('en-US')}
             </span>
           </div>
           <div className="text-xs text-gray-600">
