@@ -11,6 +11,9 @@
  *                                `x-faahm-token` so the webhook can
  *                                reject anything that isn't us.
  *
+ * The body also carries `measurement_id` (NEXT_PUBLIC_GA_MEASUREMENT_ID,
+ * a public value) so the workflow knows which GA4 property to hit.
+ *
  * Never throws and never blocks fulfilment: analytics must not be able
  * to fail a payment the buyer actually made.
  */
@@ -57,7 +60,11 @@ export async function sendPurchaseToN8n(payload: PurchaseEventPayload): Promise<
     const res = await fetch(url, {
       method: 'POST',
       headers,
-      body: JSON.stringify({ event: 'purchase', ...payload }),
+      body: JSON.stringify({
+        event: 'purchase',
+        measurement_id: process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID ?? null,
+        ...payload,
+      }),
       signal: controller.signal,
     });
     if (!res.ok) {
