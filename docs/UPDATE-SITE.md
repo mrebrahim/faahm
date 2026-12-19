@@ -10,8 +10,13 @@
 ادخل على السيرفر والصق ده:
 
 ```bash
-cd /www/wwwroot/faahm/src && git pull && PORT=3001 bash deploy-aapanel.sh
+PORT=3001 bash /www/wwwroot/faahm/src/deploy-aapanel.sh
 ```
+
+> **متضفش `git pull` قبله.** السكريبت بيسحب آخر نسخة من `origin/main`
+> بنفسه وبيعمل `checkout` ليها، وده بيسيب النسخة على السيرفر مش واقفة
+> على برانش — وده مقصود. `git pull` في الحالة دي بيفشل ويوقف الأمر كله
+> قبل ما الـ deploy يشتغل أصلاً.
 
 ياخد حوالي دقيقتين. في الآخر لازم يقول:
 
