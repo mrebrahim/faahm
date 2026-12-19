@@ -17,15 +17,15 @@ import { resolveGtmId } from './gtm';
  * Each pixel renders only when its ID is set; an unconfigured platform
  * is a no-op rather than a broken snippet.
  *
- * TAG MANAGER OWNS GA4, META AND TIKTOK — as of 19 Dec 2026.
+ * TAG MANAGER OWNS EVERY CLIENT-SIDE TAG — as of 19 Dec 2026.
  *
- * Container GTM-5CKHWSS8 holds tags for all three, firing off the
- * dataLayer that lib/gtm.ts writes to. So this component now renders
- * ONLY Clarity while the container is loaded; see the check below.
+ * Container GTM-5CKHWSS8 holds GA4, Meta, TikTok and Clarity, firing
+ * off the dataLayer that lib/gtm.ts writes to, so this component now
+ * renders nothing while the container is loaded; see the check below.
  *
  * The snippets stay in this file on purpose. They are the fallback if
  * the container is ever emptied, paused or mis-published: setting
- * NEXT_PUBLIC_GTM_ID=off brings all three straight back, with no code
+ * NEXT_PUBLIC_GTM_ID=off brings all four straight back, with no code
  * change and no deploy of new code — a one-line recovery rather than a
  * revert hunted down under pressure.
  */
@@ -44,16 +44,20 @@ export function Analytics() {
   // bid on those numbers, so the spend would chase a conversion rate
   // that is not real.
   //
-  // Clarity has no tag in the container, so it still loads from here.
-  // To hand the pixels back to the code — if the container is ever
-  // emptied or paused — set NEXT_PUBLIC_GTM_ID=off and redeploy. The
-  // IDs stay in the env file either way; this only decides who sends.
+  // Clarity moved into the container too, so with GTM loaded this
+  // component renders nothing at all and the page loads exactly one
+  // third-party script: the container.
+  //
+  // To hand everything back to the code — if the container is ever
+  // emptied, paused or mis-published — set NEXT_PUBLIC_GTM_ID=off and
+  // redeploy. The IDs stay in the env file either way; this only
+  // decides who sends.
   const gtmOwnsPixels = resolveGtmId() !== null;
 
   const gaId = gtmOwnsPixels ? undefined : process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID;
   const fbId = gtmOwnsPixels ? undefined : process.env.NEXT_PUBLIC_FB_PIXEL_ID;
   const ttId = gtmOwnsPixels ? undefined : process.env.NEXT_PUBLIC_TIKTOK_PIXEL_ID;
-  const clarityId = process.env.NEXT_PUBLIC_CLARITY_ID;
+  const clarityId = gtmOwnsPixels ? undefined : process.env.NEXT_PUBLIC_CLARITY_ID;
 
   return (
     <>
