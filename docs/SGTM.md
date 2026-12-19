@@ -28,9 +28,33 @@ sGTM مش خدمة بتشتغل على جنب: **كل طلب تتبع من كل 
 > الساب-دومين من **نفس الدومين** عن قصد — ده اللي بيخلي الكوكيز
 > first-party، وهي الفايدة الأساسية من sGTM.
 
-## اللي فاضل — محتاج shell على السيرفر
+## ✅ الكونتينر شغال
 
-### ١. تشغيل الكونتينر على السيرفر
+اتشغّل يوم ١٩ ديسمبر وردّ `200` على `/healthz`:
+
+```
+Your tagging server is running on the latest version.
+***Listening on {"address":"::","family":"IPv6","port":8080}***
+```
+
+بالأمر اللي تحت — بسقف نواتين وجيجا رام، عشان ما يزاحمش باقي المواقع.
+
+## ⬜ اللي فاضل — محتاج root
+
+حساب الـSSH المتاح (`office`) عنده docker بس من غير sudo، ومش بيقدر
+يكتب في `/www/server/panel/vhost/nginx`. فالـvhost والشهادة لازم
+يتعملوا من واجهة aaPanel أو من حساب root.
+
+**في aaPanel:** موقع جديد `sgtm.faahm.com` ← Reverse Proxy على
+`http://127.0.0.1:8080` ← SSL من Let's Encrypt. الـDNS متظبّط خلاص.
+
+بعدها التأكيد:
+
+```bash
+curl -s -o /dev/null -w '%{http_code}\n' https://sgtm.faahm.com/healthz
+```
+
+### الأمر اللي اتشغّل بيه الكونتينر (للمرجع)
 
 ```bash
 docker run -d --name sgtm --restart unless-stopped \
