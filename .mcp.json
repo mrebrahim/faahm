@@ -1,17 +1,10 @@
 {
   "mcpServers": {
-    "supabase-client-a": {
+    "supabase-faahm": {
       "type": "http",
       "url": "https://mcp.supabase.com/mcp?project_ref=jnxtcpicctcnmirjorje&read_only=true",
       "headers": {
-        "Authorization": "Bearer ${SUPABASE_PAT_A}"
-      }
-    },
-    "supabase-client-b": {
-      "type": "http",
-      "url": "https://mcp.supabase.com/mcp?project_ref=pvwtitigsdqmvexgiecy&read_only=true",
-      "headers": {
-        "Authorization": "Bearer ${SUPABASE_PAT_B}"
+        "Authorization": "Bearer ${SUPABASE_PAT_A:-proxy-injected}"
       }
     }
   }
