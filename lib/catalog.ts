@@ -2,10 +2,16 @@
  * The price list.
  *
  * فاهم sells three courses and the bundle that packages them. Every
- * purchase is ONE-OFF: $60 a course, $99 for all three, and the access
- * it grants never expires. There is no subscription — the monthly and
- * yearly plans were retired, and nothing here should ever grow a
- * recurring price again without a deliberate decision to sell one.
+ * purchase is ONE-OFF: $60 a course, $99 for all three, and it buys a
+ * year of access. There is no subscription — the monthly and yearly
+ * plans were retired, and nothing here should ever grow a recurring
+ * price again without a deliberate decision to sell one. A year of
+ * access is not a subscription: one payment, a known end date, no
+ * renewal, nothing to cancel.
+ *
+ * Access ran forever until 19 Dec 2026. Everyone who bought before
+ * that keeps it: the change is in what new purchases grant, and no
+ * existing enrolment was touched.
  *
  * In the database the three carry the legacy `courses.yearly_only`
  * flag. The column name is a leftover from when they were a yearly-plan
@@ -17,7 +23,7 @@
 /**
  * Two shapes of thing are sold, and the difference is the duration.
  *
- *   'course'     — a course or the bundle. Paid once, kept forever.
+ *   'course'     — a course or the bundle. Paid once, kept for a year.
  *   'membership' — AI Lab: the cohort, the live sessions, the project
  *                  review, the certificate. Paid once for a fixed
  *                  stretch of time.
@@ -58,8 +64,9 @@ export type PurchasableProduct = {
   /** Strikethrough figure. Null when there is nothing honest to anchor to. */
   anchorUsd: number | null;
   /**
-   * How long the access lasts, in months. `null` means forever, which
-   * is what every course grants. A membership always has a number here.
+   * How long the access lasts, in months. `null` means forever —
+   * nothing sold today uses it, but enrolments bought before 19 Dec
+   * 2026 were granted that way and still carry it.
    */
   accessMonths: number | null;
   /**
@@ -82,6 +89,14 @@ export type PurchasableProduct = {
 export const COURSE_PRICE_USD = 60;
 export const COURSE_PRICE_EGP = 3_000;
 
+/**
+ * How long a course purchase lasts. One number, used by the checkout
+ * copy, the grant that writes `enrollments.expires_at`, and every page
+ * that states the term — so the promise on the page and the row in the
+ * database cannot say different things.
+ */
+export const COURSE_ACCESS_MONTHS = 12;
+
 export const BUNDLE_PRICE_USD = 99;
 export const BUNDLE_PRICE_EGP = 5_000;
 
@@ -99,7 +114,7 @@ export const PAID_COURSES: Record<string, PurchasableProduct> = {
     priceEgp: COURSE_PRICE_EGP,
     anchorUsd: null,
     interval: null,
-    accessMonths: null,
+    accessMonths: COURSE_ACCESS_MONTHS,
     seatLimit: null,
   },
   'ai-video': {
@@ -111,7 +126,7 @@ export const PAID_COURSES: Record<string, PurchasableProduct> = {
     priceEgp: COURSE_PRICE_EGP,
     anchorUsd: null,
     interval: null,
-    accessMonths: null,
+    accessMonths: COURSE_ACCESS_MONTHS,
     seatLimit: null,
   },
   'vibe-coding': {
@@ -123,7 +138,7 @@ export const PAID_COURSES: Record<string, PurchasableProduct> = {
     priceEgp: COURSE_PRICE_EGP,
     anchorUsd: null,
     interval: null,
-    accessMonths: null,
+    accessMonths: COURSE_ACCESS_MONTHS,
     seatLimit: null,
   },
 };
@@ -174,7 +189,7 @@ export const AI_BUNDLE: PurchasableProduct = {
   // have been arithmetic the buyer could disprove in ten seconds.
   anchorUsd: sumOfCoursePrices(),
   interval: null,
-  accessMonths: null,
+  accessMonths: COURSE_ACCESS_MONTHS,
   seatLimit: null,
 };
 
@@ -195,7 +210,7 @@ export const AI_LAB_MONTHS = 12;
  * That is a deliberate exception, not a drift back to the old plans:
  * a cohort programme with weekly live sessions is an ongoing service,
  * and charging for it once while delivering it forever doesn't work.
- * Courses stay one-off — buy once, keep forever. Nothing else here
+ * Courses stay one-off — buy once, keep for a year. Nothing else here
  * should grow an `interval`.
  */
 export const AI_LAB_MONTHLY: PurchasableProduct = {

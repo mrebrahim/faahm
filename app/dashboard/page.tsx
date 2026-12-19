@@ -322,7 +322,7 @@ export default async function DashboardPage() {
                 <h3 className="font-bold text-lg mb-1">ابدأ رحلة التعلّم</h3>
                 <p className="text-sm text-gray-600">
                   خد التلات كورسات مع بعض بـ ${AI_BUNDLE.priceUsd} بدل ${BUNDLE_ANCHOR_USD} — وصول
-                  دايم من غير اشتراك ولا تجديد.
+                  سنة كاملة من غير تجديد تلقائي.
                 </p>
               </div>
               <Button asChild>

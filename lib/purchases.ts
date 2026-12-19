@@ -99,10 +99,11 @@ export async function grantCoursePurchase(args: {
   }
 
   for (const course of found) {
-    await upsertPermanentEnrollment(service, {
+    await upsertCourseEnrollment(service, {
       userId: args.userId,
       courseId: course.id,
       notes: args.notes ?? `شراء ${args.product.titleAr}`,
+      accessMonths: args.product.accessMonths,
     });
   }
 
@@ -168,6 +169,38 @@ async function recordPayment(
 }
 
 /**
+ * What the new expiry should be, given whatever the student already
+ * has. Permanent access stays permanent, a later end date stays, and
+ * anything shorter (or absent) is extended to the new term.
+ */
+async function resolveExpiry(
+  service: ReturnType<typeof createServiceClient>,
+  args: { userId: string; courseId: string; accessMonths: number | null }
+): Promise<string | null> {
+  if (args.accessMonths === null) return null; // granting forever
+
+  const { data: existing } = await service
+    .from('enrollments')
+    .select('expires_at')
+    .eq('user_id', args.userId)
+    .eq('course_id', args.courseId)
+    .maybeSingle();
+
+  // Already permanent — a new purchase must not take that away.
+  if (existing && existing.expires_at === null) return null;
+
+  const base = new Date();
+  const current = existing?.expires_at ? new Date(existing.expires_at) : null;
+  // Still running? Add the new term on top instead of restarting it,
+  // so renewing early is never worse than renewing late.
+  const from = current && current > base ? current : base;
+
+  const end = new Date(from);
+  end.setMonth(end.getMonth() + args.accessMonths);
+  return end.toISOString();
+}
+
+/**
  * Write the access grant.
  *
  * `source` is written as 'purchase'. Production's
@@ -179,16 +212,25 @@ async function recordPayment(
  * migration: a rejected insert here would mean a paying customer gets
  * nothing, so it falls back to 'manual' with the real story in `notes`.
  * Access is what matters; the label is bookkeeping.
+ *
+ * The grant can only ever lengthen access, never shorten it. This
+ * upserts on (user_id, course_id), so without that rule a student who
+ * bought before 19 Dec 2026 — when a purchase was permanent — would
+ * have their access cut to a year by buying the bundle that contains
+ * a course they already own. Taking away something already paid for,
+ * as a reward for spending more.
  */
-async function upsertPermanentEnrollment(
+async function upsertCourseEnrollment(
   service: ReturnType<typeof createServiceClient>,
-  args: { userId: string; courseId: string; notes: string }
+  args: { userId: string; courseId: string; notes: string; accessMonths: number | null }
 ) {
+  const expiresAt = await resolveExpiry(service, args);
+
   const row = {
     user_id: args.userId,
     course_id: args.courseId,
-    // null = never expires. A purchase is forever; only subscriptions lapse.
-    expires_at: null as string | null,
+    // null = never expires. Only pre-2026-12-19 purchases carry it now.
+    expires_at: expiresAt,
     granted_by: null,
     notes: args.notes,
   };
@@ -347,7 +389,7 @@ export async function sendPurchaseReceipt(args: {
         )}</strong> على حسابك — ${
           membership
             ? 'عضويتك شغالة لمدة سنة كاملة من دلوقتي.'
-            : 'الوصول دايم، من غير تجديد ولا اشتراك.'
+            : 'الوصول سنة كاملة، من غير تجديد تلقائي.'
         }</p>
         <p style="margin:0 0 16px;color:#6b7280;font-size:13px;">
           المبلغ المدفوع: <strong dir="ltr">${currency}${amount}</strong>

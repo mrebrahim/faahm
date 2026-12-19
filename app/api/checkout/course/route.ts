@@ -101,10 +101,10 @@ export async function GET(request: NextRequest) {
   const description = membership
     ? 'مسار ١٢ أسبوع + لايف أسبوعي + مراجعة مشاريع + شهادة — عضوية سنة'
     : isBundle
-      ? `أتمتة n8n + AI Video Master + Vibe Coding — وصول دائم · وفّر $${BUNDLE_SAVINGS_USD}`
+      ? `أتمتة n8n + AI Video Master + Vibe Coding — وصول سنة كاملة · وفّر $${BUNDLE_SAVINGS_USD}`
       : coupon
-        ? `وصول دائم للكورس — كوبون ${coupon.code}: خصم ${coupon.percentOff}% (بدل $${coupon.originalUsd})`
-        : 'وصول دائم للكورس — من غير اشتراك ولا تجديد';
+        ? `وصول سنة كاملة للكورس — كوبون ${coupon.code}: خصم ${coupon.percentOff}% (بدل $${coupon.originalUsd})`
+        : 'وصول سنة كاملة للكورس — دفعة واحدة من غير تجديد تلقائي';
 
   try {
     const session = await stripe.checkout.sessions.create({

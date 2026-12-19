@@ -145,7 +145,7 @@ export async function AiBundleLanding({
                 ${PRICE}
               </span>
               <span className="block text-[11px] text-gray-400 mt-1">
-                وفّر ${BUNDLE_SAVINGS_USD} · وصول دائم · ضمان استرداد ٧ أيام
+                وفّر ${BUNDLE_SAVINGS_USD} · وصول سنة كاملة · ضمان استرداد ٧ أيام
               </span>
             </div>
             <Button asChild size="lg" className="w-full font-bold min-h-[52px] text-base">
@@ -156,7 +156,7 @@ export async function AiBundleLanding({
               </Link>
             </Button>
             <div className="mt-3 text-[11px] text-gray-500 leading-relaxed">
-              ✓ وصول فوري ودائم · 🛡️ ضمان ٧ أيام · 💬 دعم بالعربي 100%
+              ✓ وصول فوري لسنة كاملة · 🛡️ ضمان ٧ أيام · 💬 دعم بالعربي 100%
             </div>
             {/* Egypt is the biggest slice of the audience and most of it
                 can't pay on Stripe. The local rail has to be visible at
@@ -466,7 +466,7 @@ export async function AiBundleLanding({
           <div className="space-y-3">
             <FaqItem q="أنا مبتدئ تماماً — هينفع معايا؟" a="أيوه، الـ ٣ كورسات مصممين من الصفر. الدرس الأول في كل كورس بيفترض إنك لسه ما استخدمتش أي أداة قبل كده." />
             <FaqItem q="لو مش عاجبني، هرجّع فلوسي إزاي؟" a="كلّمنا على واتساب خلال ٧ أيام من تاريخ الشراء، ابعت رقم الطلب، وهنرجّعلك المبلغ كامل خلال ٤٨ ساعة." />
-            <FaqItem q="الوصول امتى؟" a="فوري بعد الدفع. الإيميل والوصول للـ ٣ كورسات بيوصلك في نفس اللحظة، والوصول دايم من غير تجديد." />
+            <FaqItem q="الوصول امتى؟" a="فوري بعد الدفع. الإيميل والوصول للـ ٣ كورسات بيوصلك في نفس اللحظة، والوصول سنة كاملة من غير تجديد تلقائي." />
           </div>
         </div>
       </section>

@@ -22,7 +22,7 @@ import { CheckCircle2, ArrowLeft, Sparkles, Star } from 'lucide-react';
 
 export const metadata = {
   title: `الأسعار — ${APP_NAME}`,
-  description: `كورسات بتتشترى مرة واحدة والوصول دايم — من $${MIN_COURSE_PRICE_USD}، أو التلاتة مع بعض بـ $${AI_BUNDLE.priceUsd} بدل $${BUNDLE_ANCHOR_USD}.`,
+  description: `كورسات بتتشترى مرة واحدة والوصول سنة كاملة — من $${MIN_COURSE_PRICE_USD}، أو التلاتة مع بعض بـ $${AI_BUNDLE.priceUsd} بدل $${BUNDLE_ANCHOR_USD}.`,
 };
 
 export const dynamic = 'force-dynamic';
@@ -31,7 +31,7 @@ export const dynamic = 'force-dynamic';
  * The whole price list on one page.
  *
  * There is no subscription any more: every course is bought once and
- * kept forever, and the bundle is the same three courses at a discount.
+ * kept for a year, and the bundle is the same three courses at a discount.
  * That makes this page simple on purpose — three identical cards and
  * the bundle that beats them, with the arithmetic shown rather than
  * asserted so the saving survives a sceptical reader.
@@ -93,7 +93,7 @@ export default async function PricingPage({
             اختار <span className="text-gradient-brand">كورسك</span>
           </h1>
           <p className="text-gray-600 text-base sm:text-lg leading-relaxed">
-            كل كورس بتشتريه يفضل معاك للأبد، بكل تحديثاته الجاية.
+            كل كورس بتشتريه يفضل معاك سنة كاملة، بكل تحديثاته الجاية.
           </p>
         </div>
 
@@ -145,7 +145,7 @@ export default async function PricingPage({
 
             <ul className="max-w-sm mx-auto space-y-2.5 mb-6 text-start">
               <Feature text="التلات كورسات كاملة" />
-              <Feature text="وصول دائم — من غير تجديد" />
+              <Feature text="وصول سنة كاملة — من غير تجديد تلقائي" />
               <Feature text="كل التحديثات المستقبلية مجاناً" />
               <Feature text="سيرفر n8n مجاني + ١٥,٠٠٠ قالب" />
               <Feature text="شهادة إتمام لكل كورس" />
@@ -172,7 +172,7 @@ export default async function PricingPage({
             أو كورس لوحده
           </h2>
           <p className="text-sm text-gray-600">
-الوصول دايم في كل الحالات — وفيه كورس عليه خصم دلوقتي.
+الوصول سنة كاملة في كل الحالات — وفيه كورس عليه خصم دلوقتي.
           </p>
         </div>
 

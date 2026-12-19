@@ -88,8 +88,8 @@ export default function HelpPage() {
               ادخل على <Link href={ROUTES.pricing} className="text-brand-600 underline hover:no-underline">صفحة الأسعار</Link>،
               اختار الخطة المناسبة، وكمل الدفع بأمان عبر Stripe.
               الوصول بيتفعّل فور تأكيد الدفع. كل كورس بتشتريه مرة واحدة ويفضل
-              معاك للأبد — ٦٠ دولار للكورس، أو ٩٩ دولار للتلات كورسات مع بعض.
-              مفيش اشتراك ولا تجديد.
+              معاك سنة كاملة — ٦٠ دولار للكورس، أو ٩٩ دولار للتلات كورسات مع
+              بعض. مفيش اشتراك ولا تجديد تلقائي.
             </Faq>
             <Faq q="هل أقدر ألغي الاشتراك في أي وقت؟">
               أكيد. من <Link href={ROUTES.settings} className="text-brand-600 underline hover:no-underline">الإعدادات</Link> تقدر

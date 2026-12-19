@@ -5,7 +5,7 @@ import { AI_BUNDLE, BUNDLE_ANCHOR_USD } from '@/lib/catalog';
 
 export const metadata = {
   title: `AI Bundle — ٣ كورسات AI + سيرفر مجاني بـ $${AI_BUNDLE.priceUsd} | ${APP_NAME}`,
-  description: `اتعلم أتمتة n8n + صناعة فيديو AI + برمجة Vibe Coding في Bundle واحد بـ $${AI_BUNDLE.priceUsd} بدلاً من $${BUNDLE_ANCHOR_USD}. وصول دائم + ضمان استرداد ٧ أيام.`,
+  description: `اتعلم أتمتة n8n + صناعة فيديو AI + برمجة Vibe Coding في Bundle واحد بـ $${AI_BUNDLE.priceUsd} بدلاً من $${BUNDLE_ANCHOR_USD}. وصول سنة كاملة + ضمان استرداد ٧ أيام.`,
   openGraph: {
     title: `AI Bundle — ٣ مصادر دخل. ٩٠ يوم. $${AI_BUNDLE.priceUsd}`,
     description: `٣ كورسات AI عربية + سيرفر مجاني + ١٥,٠٠٠ قالب + دعم WhatsApp. خدهم بـ $${AI_BUNDLE.priceUsd} بدلاً من $${BUNDLE_ANCHOR_USD}.`,

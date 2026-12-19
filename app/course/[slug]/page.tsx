@@ -641,12 +641,12 @@ export default async function CourseDetailPage({
                     </p>
                   )}
                   <p className="text-sm text-gray-600 mb-4">
-                    الكورس ده مش داخل في الاشتراك الشهري ولا السنوي. بتدفع مرة
-                    واحدة والوصول <strong>دايم</strong>.
+                    الكورس ده مش اشتراك. بتدفع مرة واحدة والوصول
+                    <strong>سنة كاملة</strong>، من غير تجديد تلقائي.
                   </p>
                   <ul className="space-y-2 mb-5 text-sm">
                     {[
-                      'وصول دائم — من غير تجديد',
+                      'وصول سنة كاملة — من غير تجديد تلقائي',
                       'كل التحديثات المستقبلية مجاناً',
                       'شهادة إتمام',
                       'ضمان استرداد ٧ أيام',
@@ -695,7 +695,7 @@ export default async function CourseDetailPage({
                   </h3>
                   <p className="text-sm text-gray-600 mb-4">
                     شوف باقي الكورسات المتاحة دلوقتي — كل كورس بتشتريه مرة واحدة
-                    ويفضل معاك للأبد.
+                    ويفضل معاك سنة كاملة.
                   </p>
                   <Button asChild className="w-full" size="lg">
                     <Link href={ROUTES.pricing}>
@@ -723,9 +723,9 @@ export default async function CourseDetailPage({
                   up a support ticket the day it lapses. */}
               <p className="text-sm text-gray-600 mb-4">
                 {access.viaMembership
-                  ? 'الكورس ده مفتوح لك طول ما عضوية AI Lab شغالة. لو حبيته يفضل معاك للأبد، تقدر تشتريه لوحده في أي وقت.'
+                  ? 'الكورس ده مفتوح لك طول ما عضوية AI Lab شغالة. لو حبيته يفضل معاك سنة كاملة مستقلة، تقدر تشتريه لوحده في أي وقت.'
                   : enrolledOnly
-                    ? 'الكورس ده معاك — وصول دائم.'
+                    ? 'الكورس ده معاك.'
                     : 'لك وصول كامل لكل دروس الكورس ده.'}
               </p>
               {firstLesson && (

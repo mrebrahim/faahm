@@ -110,7 +110,7 @@ export default async function CoursesPage({
           </h1>
           <p className="text-gray-600">
             {courses?.length || 0} كورس متاح — كل كورس بتشتريه مرة واحدة ويفضل معاك
-            للأبد.
+            سنة كاملة.
           </p>
         </div>
 

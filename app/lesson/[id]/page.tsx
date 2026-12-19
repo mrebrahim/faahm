@@ -638,7 +638,7 @@ function PaywallBlock({
     : 'الدرس ده مش معاينة مجانية';
 
   const body = product
-    ? `بتدفع $${product.priceUsd} مرة واحدة والوصول دايم — أو خد التلات كورسات مع بعض بـ $${AI_BUNDLE.priceUsd}.`
+    ? `بتدفع $${product.priceUsd} مرة واحدة والوصول سنة كاملة — أو خد التلات كورسات مع بعض بـ $${AI_BUNDLE.priceUsd}.`
     : 'الدرس ده متاح بعد شراء الكورس. الدروس المجانية مفتوحة لأي حد.';
 
   return (

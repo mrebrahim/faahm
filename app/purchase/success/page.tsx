@@ -131,7 +131,7 @@ export default async function PurchaseSuccessPage({
           <p className="text-sm text-gray-600 leading-relaxed">
             تم تفعيل <strong>{productTitle}</strong> على حسابك.
             <br />
-            الوصول <strong>دايم</strong> — من غير تجديد ولا اشتراك.
+            الوصول <strong>سنة كاملة</strong> — من غير تجديد تلقائي.
           </p>
         </div>
 
