@@ -17,18 +17,17 @@ import { resolveGtmId } from './gtm';
  * Each pixel renders only when its ID is set; an unconfigured platform
  * is a no-op rather than a broken snippet.
  *
- * TAG MANAGER OVERLAP — read before adding a tag in the GTM UI.
+ * TAG MANAGER OWNS GA4, META AND TIKTOK — as of 19 Dec 2026.
  *
- * The container loads separately, from <GoogleTagManager/> in the root
- * layout, and every event these pixels receive is also pushed onto the
- * dataLayer by lib/gtm.ts. That means a platform fired from here can
- * ALSO be fired from a GTM tag, and then each conversion is counted
- * twice. Doubled numbers are not just untidy: Meta and TikTok bid on
- * them, so the spend follows a conversion rate that is not real.
+ * Container GTM-5CKHWSS8 holds tags for all three, firing off the
+ * dataLayer that lib/gtm.ts writes to. So this component now renders
+ * ONLY Clarity while the container is loaded; see the check below.
  *
- * One source per platform. To move GA4, Meta or TikTok into GTM, clear
- * its env var below and rebuild — the snippet disappears, the dataLayer
- * push stays, and the GTM tag becomes the only sender.
+ * The snippets stay in this file on purpose. They are the fallback if
+ * the container is ever emptied, paused or mis-published: setting
+ * NEXT_PUBLIC_GTM_ID=off brings all three straight back, with no code
+ * change and no deploy of new code — a one-line recovery rather than a
+ * revert hunted down under pressure.
  */
 export function Analytics() {
   // headers() opts this component into per-request rendering, so the env
@@ -36,9 +35,24 @@ export function Analytics() {
   // now (runtime), not the value baked in at `next build`.
   headers();
 
-  const gaId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID;
-  const fbId = process.env.NEXT_PUBLIC_FB_PIXEL_ID;
-  const ttId = process.env.NEXT_PUBLIC_TIKTOK_PIXEL_ID;
+  // One sender per platform, enforced here rather than left to whoever
+  // edits the env file next.
+  //
+  // The container now holds GA4, Meta and TikTok tags firing off the
+  // dataLayer, so while it is loaded this component must not fire them
+  // as well: every sale would be reported twice, and Meta and TikTok
+  // bid on those numbers, so the spend would chase a conversion rate
+  // that is not real.
+  //
+  // Clarity has no tag in the container, so it still loads from here.
+  // To hand the pixels back to the code — if the container is ever
+  // emptied or paused — set NEXT_PUBLIC_GTM_ID=off and redeploy. The
+  // IDs stay in the env file either way; this only decides who sends.
+  const gtmOwnsPixels = resolveGtmId() !== null;
+
+  const gaId = gtmOwnsPixels ? undefined : process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID;
+  const fbId = gtmOwnsPixels ? undefined : process.env.NEXT_PUBLIC_FB_PIXEL_ID;
+  const ttId = gtmOwnsPixels ? undefined : process.env.NEXT_PUBLIC_TIKTOK_PIXEL_ID;
   const clarityId = process.env.NEXT_PUBLIC_CLARITY_ID;
 
   return (
