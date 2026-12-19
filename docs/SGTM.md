@@ -39,7 +39,37 @@ Your tagging server is running on the latest version.
 
 بالأمر اللي تحت — بسقف نواتين وجيجا رام، عشان ما يزاحمش باقي المواقع.
 
-## ⬜ اللي فاضل — محتاج root
+## ✅ شغال من الآخر للآخر
+
+`https://sgtm.faahm.com/healthz` بيرد `200` بشهادة Let's Encrypt
+صالحة لـ ١٩ مارس ٢٠٢٧، وأحداث GA4 بقت تعدي عليه:
+
+```
+/g/collect (lp_view)    200
+/g/collect (view_item)  200
+/g/collect (page_view)  200
+مفيش حاجة رايحة لجوجل مباشرة
+```
+
+## ⬜ اللي لسه فاضل
+
+### تاج Meta Conversions API — محتاج واجهة GTM
+
+قالبه من المعرض والقوالب مبتتضافش من الـAPI:
+**الحاوية الخلفية ← Templates ← Search Gallery ← "Conversions API Tag"**
+← Add to workspace. وبعدها تاج عليه بـ `FB_CONVERSIONS_API_TOKEN`
+من `faahm.env`.
+
+### وبعده بس: شيل CAPI من الكود
+
+`/api/track/event` و `lib/client-tracking.ts`. **آخر خطوة خالص** —
+قبل ما تاج Meta يشتغل في sGTM، شيلها معناه إنك تفضل من غير تتبع خلفي
+لـ Meta خالص.
+
+> Meta Pixel و TikTok في الحاوية الأمامية لسه بيطلّقوا من المتصفح
+> مباشرة. دي مش مشكلة، بس يعني sGTM دلوقتي بيخدم GA4 بس.
+
+## القديم (اتعمل خلاص) — محتاج كان root
 
 حساب الـSSH المتاح (`office`) عنده docker بس من غير sudo، ومش بيقدر
 يكتب في `/www/server/panel/vhost/nginx`. فالـvhost والشهادة لازم
