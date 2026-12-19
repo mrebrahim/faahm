@@ -53,12 +53,18 @@ Your tagging server is running on the latest version.
 
 ## ⬜ اللي لسه فاضل
 
-### تاج Meta Conversions API — محتاج واجهة GTM
+### تاج Meta Conversions API — اتعمل، ناقصه التوكن بس
 
-قالبه من المعرض والقوالب مبتتضافش من الـAPI:
-**الحاوية الخلفية ← Templates ← Search Gallery ← "Conversions API Tag"**
-← Add to workspace. وبعدها تاج عليه بـ `FB_CONVERSIONS_API_TOKEN`
-من `faahm.env`.
+القالب اتضاف، والتاج `Meta - Conversions API` اتعمل في الحاوية
+الخلفية ومربوط بمشغّل بيمسك `page_view` و `view_item` و
+`begin_checkout` و `purchase` بس — مش كل حدث، عشان ما نزحمش Meta
+بأحداث مالهاش معنى عندها.
+
+حقل **API Access Token** مكتوب فيه `PASTE_FB_CONVERSIONS_API_TOKEN_HERE`.
+سايبه كده عن قصد: التوكن سر، ومينفعش يعدي في محادثة. القيمة الحقيقية
+في `faahm.env` تحت اسم `FB_CONVERSIONS_API_TOKEN`.
+
+**ولسه مش منشور.** لازم الأول يتحط التوكن.
 
 ### وبعده بس: شيل CAPI من الكود
 
