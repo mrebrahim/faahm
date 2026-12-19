@@ -4,7 +4,7 @@ import { Button } from '@/components/ui/button';
 import { MainNav } from '@/components/main-nav';
 import { StickyMobileCTA } from '@/components/sticky-mobile-cta';
 import { LandingTracker } from '@/components/landing-tracker';
-import { PromoCountdown } from '@/components/promo-countdown';
+import { ViewContentTracker } from '@/components/view-content-tracker';
 import { LiteYouTube } from '@/components/lite-youtube';
 import { APP_NAME, ROUTES } from '@/lib/constants';
 import {
@@ -15,10 +15,8 @@ import {
   PAID_COURSES,
   checkoutHrefFor,
 } from '@/lib/catalog';
-import { getPromoState } from '@/lib/promo';
 import {
   ArrowLeft,
-  Star,
   CheckCircle2,
   Sparkles,
   Bot,
@@ -27,7 +25,6 @@ import {
   Package,
   ShieldCheck,
   Users,
-  Clock,
   Zap,
   Gift,
   MessageCircle,
@@ -86,10 +83,8 @@ export async function AiBundleLanding({
   signedIn?: boolean;
   isAdmin?: boolean;
 } = {}) {
-  // Only the rolling cycle deadline is used here — the countdown. The
-  // price on this page is fixed in lib/catalog.ts and owes nothing to
-  // the old subscription promo.
-  const { promoEndsAtMs } = getPromoState();
+  // No countdown on this page: the old rolling CYCLE_DAY timer reset every
+  // month, which the launch guide forbids. Price is fixed in lib/catalog.ts.
 
   return (
     <main className="relative min-h-screen overflow-hidden bg-white">
@@ -97,6 +92,11 @@ export async function AiBundleLanding({
           is a dead anchor on this page and sells the wrong thing. */}
       <StickyMobileCTA href={CHECKOUT_HREF} label={`خد الـ Bundle بـ $${PRICE}`} />
       <LandingTracker />
+      <ViewContentTracker
+        contentName={AI_BUNDLE.titleAr}
+        contentIds={[AI_BUNDLE.id]}
+        value={AI_BUNDLE.priceUsd}
+      />
       <MainNav signedIn={signedIn} isAdmin={isAdmin} />
 
       {/* ═════════════════════════  HERO  ═════════════════════════ */}
@@ -148,13 +148,6 @@ export async function AiBundleLanding({
                 وفّر ${BUNDLE_SAVINGS_USD} · وصول دائم · ضمان استرداد ٧ أيام
               </span>
             </div>
-            <div className="mb-3 py-2 px-3 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-medium">
-              <div className="inline-flex items-center gap-1.5 flex-wrap justify-center">
-                <Clock className="w-3.5 h-3.5 flex-shrink-0" />
-                العرض ينتهي خلال:{' '}
-                <PromoCountdown deadlineMs={promoEndsAtMs} compact />
-              </div>
-            </div>
             <Button asChild size="lg" className="w-full font-bold min-h-[52px] text-base">
               <Link href={CHECKOUT_HREF}>
                 <Gift className="w-5 h-5" />
@@ -176,10 +169,10 @@ export async function AiBundleLanding({
             </Link>
           </div>
 
-          {/* Stats grid */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 max-w-3xl mx-auto text-center mt-8">
-            <TrustStat icon={Users} value="+1,000" label="طالب انضم" />
-            <TrustStat icon={Star} value="4.9★" label="متوسط التقييم" />
+          {/* Stats grid — verified numbers only: +300 (306 students paid
+              on faahm, office data 28/11; Karim 29/11). No rating tile — no real source. */}
+          <div className="grid grid-cols-3 gap-2 sm:gap-3 max-w-2xl mx-auto text-center mt-8">
+            <TrustStat icon={Users} value="+300" label="طالب اشتركوا" />
             <TrustStat icon={Video} value="+180" label="محاضرة" />
             <TrustStat icon={Gift} value={`$${BONUS_VALUE}`} label="بونصات مجاناً" />
           </div>
@@ -439,23 +432,9 @@ export async function AiBundleLanding({
         </div>
       </section>
 
-      {/* ═════════════════  TESTIMONIALS  ═════════════════ */}
-      <section className="px-4 py-16 sm:py-24 bg-gray-50 border-y border-gray-200">
-        <div className="container mx-auto max-w-5xl">
-          <div className="text-center mb-10">
-            <h2 className="font-display text-3xl sm:text-5xl font-extrabold mb-3">+1,000 طالب بدأوا رحلتهم</h2>
-            <p className="text-gray-600 max-w-xl mx-auto">دي حقيقة أرقام حصلت لناس زيّك بالظبط.</p>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-            <Testimonial tag="n8n" name="أحمد خالد" city="القاهرة" quote="بديت بـ n8n، بعدين AI Video. دلوقتي عندي ٣ عملاء ثابتين بيدفعوا شهرياً." />
-            <Testimonial tag="AI Video" name="سارة المنصور" city="الرياض" quote="أول فيديو AI عمله وصل مليون مشاهدة. البراند بتاعي كبر ٣ أضعاف في شهرين." />
-            <Testimonial tag="Vibe Coding" name="محمد العمري" city="الكويت" quote="طلعت أول SaaS بتاعي في ٦ أسابيع. دلوقتي بيجيبلي $800/شهر." />
-            <Testimonial tag="Bundle" name="لينا حسن" city="بيروت" quote="دخلي زاد ٣ أضعاف في ٤ شهور. الـ ٣ كورسات مكمّلين بعض." />
-            <Testimonial tag="n8n" name="عمر الرشيد" city="دبي" quote="كنت باخد ساعتين على كل مهمة روتينية. دلوقتي ١٥ دقيقة." />
-            <Testimonial tag="AI Video" name="نور الدين بوعزيز" city="تونس" quote="بعت ٥ فيديوهات لعميل بسعر $2000. عيالي بيبيعوا محتوى AI دلوقتي." />
-          </div>
-        </div>
-      </section>
+      {/* Testimonials removed 28/11 — the names and quotes weren't real.
+          Bring the section back only with real students who agreed in
+          writing to be quoted. */}
 
       {/* ═════════════════  GUARANTEE  ═════════════════ */}
       <section className="px-4 py-16 sm:py-24">
@@ -500,11 +479,6 @@ export async function AiBundleLanding({
           </h2>
           <p className="text-lg opacity-95 mb-8">قرارك النهارده هيحدد الـ ٩٠ يوم اللي جاية.</p>
 
-          <div className="max-w-md mx-auto rounded-2xl bg-white/10 backdrop-blur border border-white/30 p-4 mb-6">
-            <div className="text-xs opacity-90 mb-2">العرض ينتهي خلال:</div>
-            <PromoCountdown deadlineMs={promoEndsAtMs} />
-          </div>
-
           <Button asChild size="lg" className="bg-white text-brand-700 hover:bg-gray-100 font-bold min-h-[60px] text-base sm:text-lg w-full sm:w-auto">
             <Link href={CHECKOUT_HREF}>
               <Gift className="w-5 h-5" />
@@ -521,11 +495,6 @@ export async function AiBundleLanding({
             <span>🛡️ ضمان ٧ أيام</span>
           </div>
 
-          <div className="mt-8 p-5 rounded-xl bg-white/10 backdrop-blur border border-white/20 max-w-md mx-auto">
-            <div className="text-amber-300 mb-2">⭐⭐⭐⭐⭐</div>
-            <p className="text-sm italic opacity-95 mb-2">"دخلي زاد ٣ أضعاف في ٤ شهور."</p>
-            <div className="text-xs opacity-80">— لينا حسن, Digital Agency, بيروت</div>
-          </div>
         </div>
       </section>
 
@@ -799,34 +768,6 @@ function ValueRow({ icon, text, value }: { icon: string; text: string; value: nu
   );
 }
 
-function Testimonial({ tag, name, city, quote }: { tag: string; name: string; city: string; quote: string }) {
-  const initial = name.charAt(0);
-  const tagColor = {
-    n8n: 'bg-brand-500/10 text-brand-700',
-    'AI Video': 'bg-emerald-500/10 text-emerald-700',
-    'Vibe Coding': 'bg-indigo-500/10 text-indigo-700',
-    Bundle: 'bg-amber-500/10 text-amber-700',
-  }[tag] || 'bg-gray-100 text-gray-700';
-
-  return (
-    <div className="rounded-2xl bg-white border border-gray-200 p-5 h-full flex flex-col">
-      <div className="flex items-center justify-between mb-3">
-        <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${tagColor}`}>{tag}</span>
-        <span className="text-amber-500 text-xs">⭐⭐⭐⭐⭐</span>
-      </div>
-      <p className="text-sm text-gray-700 leading-relaxed flex-1 mb-4">"{quote}"</p>
-      <div className="flex items-center gap-3 pt-3 border-t border-gray-100">
-        <div className="w-9 h-9 rounded-full bg-brand-500 text-white flex items-center justify-center font-bold flex-shrink-0">
-          {initial}
-        </div>
-        <div className="min-w-0">
-          <div className="text-sm font-bold truncate">{name}</div>
-          <div className="text-[11px] text-gray-500 truncate">{city}</div>
-        </div>
-      </div>
-    </div>
-  );
-}
 
 function FaqItem({ q, a }: { q: string; a: string }) {
   return (

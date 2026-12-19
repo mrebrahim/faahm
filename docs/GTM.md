@@ -24,15 +24,16 @@
 | `scroll_pricing` | نفس اللحظة في صفحة AI Lab | `variant`, `page` |
 | `cta_click` | ضغط على زرار من أزرار الشراء | `position`, `variant` |
 | `faq_open` | فتح سؤال من الأسئلة الشائعة | `question`, `variant` |
-| `begin_checkout` | وصل لصفحة دفع (أونلاين أو InstaPay/فودافون) | `value`, `currency`, `checkout_step`, `content_ids`, `event_id` |
+| `view_item` | فتح صفحة كورس أو الباقة | `content_name`, `content_ids`, `value`, `event_id` |
+| `begin_checkout` | ضغط زرار شراء، أو وصل لصفحة دفع | `value`, `currency`, `checkout_step`, `content_ids`, `event_id` |
 | `purchase` | اتمّت عملية شراء | `value`, `currency`, `transaction_id`, `items`, `event_id` |
 
 `event_id` مهم: هو نفس الرقم اللي بيتبعت للسيرفر (Meta CAPI)، فلو عملت
 تاج Meta جوه GTM مرّرله `event_id` عشان الحدثين يتحسبوا واحد مش اتنين.
 
-`checkout_step` بيفرّق بين صفحة الاختيار وصفحات الدفع اليدوي
-(`picker` / `instapay` / `vodafone` / `egp` / `barq`) — تقدر تبني بيه
-قمع يوريك الناس بتقع عند أنهي خطوة.
+`checkout_step` بيفرّق بين ضغط زرار Stripe (`stripe`) وصفحة الاختيار
+(`picker`) وصفحات الدفع اليدوي (`instapay` / `vodafone` / `egp` /
+`barq`) — تقدر تبني بيه قمع يوريك الناس بتقع عند أنهي خطوة بالظبط.
 
 ## ⚠️ القاعدة الوحيدة اللي لازم تتحافظ عليها
 

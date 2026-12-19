@@ -4,6 +4,7 @@ import './globals.css';
 import { APP_NAME, APP_TAGLINE, APP_URL } from '@/lib/constants';
 import { Analytics } from '@/components/analytics';
 import { GoogleTagManager, GoogleTagManagerNoscript } from '@/components/gtm';
+import { StripeCheckoutClickTracker } from '@/components/stripe-checkout-click-tracker';
 import { WhatsAppButton } from '@/components/whatsapp-button';
 import { ImpersonationBanner } from '@/components/impersonation-banner';
 import { LearnerCountBar } from '@/components/learner-count-bar';
@@ -92,13 +93,14 @@ export default function RootLayout({
             product, not in a strip on top of every page. */}
         {/* Only renders while an admin is viewing a student's account. */}
         <ImpersonationBanner />
-        {/* Site-wide '+1,000 طالب' trust strip — first thing every
+        {/* Site-wide trust strip — first thing every
             visitor reads. Hides itself on checkout / billing / offline
             so it doesn't compete with the payment moment. */}
         <LearnerCountBar />
         {children}
         <WhatsAppButton />
         <Analytics />
+        <StripeCheckoutClickTracker />
       </body>
     </html>
   );

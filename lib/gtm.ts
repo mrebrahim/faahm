@@ -47,7 +47,9 @@ type DataLayerWindow = Window & { dataLayer?: Record<string, unknown>[] };
  *                   original name so existing GA4 reports stay valid
  *   cta_click       any tracked call-to-action button
  *   faq_open        an FAQ entry was expanded
- *   begin_checkout  a payment page was reached
+ *   view_item       a course or bundle page was opened
+ *   begin_checkout  a Stripe button was tapped, or a payment page
+ *                   was reached; `checkout_step` says which
  *   purchase        a payment completed
  */
 export type GtmEvent =
@@ -57,6 +59,7 @@ export type GtmEvent =
   | 'scroll_pricing'
   | 'cta_click'
   | 'faq_open'
+  | 'view_item'
   | 'begin_checkout'
   | 'purchase';
 
