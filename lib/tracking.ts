@@ -15,6 +15,25 @@ const FB_CAPI_TOKEN = process.env.FB_CONVERSIONS_API_TOKEN;
 const TIKTOK_PIXEL_ID = process.env.NEXT_PUBLIC_TIKTOK_PIXEL_ID;
 const TIKTOK_EVENTS_TOKEN = process.env.TIKTOK_EVENTS_API_TOKEN;
 
+/**
+ * Meta's Conversions API moved to the tagging server on 19 Dec 2026.
+ *
+ * sgtm.faahm.com receives every GA4 event and its "Meta - Conversions
+ * API" tag reports view_item, begin_checkout and purchase to Meta. If
+ * this file reported them as well, each sale would reach Meta twice
+ * server-side — and the two copies carry different event ids, so Meta
+ * would have no way to collapse them. Doubled conversions are not a
+ * reporting annoyance: Meta bids on them.
+ *
+ * TikTok has no equivalent tag on the tagging server yet, so its
+ * Events API calls below still run. Removing them would drop TikTok's
+ * server-side signal with nothing to replace it.
+ *
+ * Set META_CAPI_FROM_CODE=true to send from here again — for a
+ * tagging server that is down, or a container published wrong.
+ */
+const META_CAPI_FROM_CODE = process.env.META_CAPI_FROM_CODE === 'true';
+
 type UserData = {
   email?: string | null;
   phone?: string | null; // E.164 (e.g. +201234567890)
@@ -54,6 +73,7 @@ export async function trackServerEvent(opts: EventOptions): Promise<void> {
 }
 
 async function sendToMeta(opts: EventOptions, time: number, eventId: string) {
+  if (!META_CAPI_FROM_CODE) return; // the tagging server reports these now
   if (!FB_PIXEL_ID || !FB_CAPI_TOKEN) return;
 
   const userData: Record<string, unknown> = {
