@@ -1,0 +1,18 @@
+{
+  "mcpServers": {
+    "supabase-client-a": {
+      "type": "http",
+      "url": "https://mcp.supabase.com/mcp",
+      "headers": {
+        "Authorization": "Bearer ${SUPABASE_PAT_A}"
+      }
+    },
+    "supabase-client-b": {
+      "type": "http",
+      "url": "https://mcp.supabase.com/mcp",
+      "headers": {
+        "Authorization": "Bearer ${SUPABASE_PAT_B}"
+      }
+    }
+  }
+}
