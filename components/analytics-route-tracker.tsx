@@ -2,6 +2,7 @@
 
 import { usePathname, useSearchParams } from 'next/navigation';
 import { useEffect, Suspense } from 'react';
+import { pushEvent } from '@/lib/gtm';
 
 declare global {
   interface Window {
@@ -32,6 +33,15 @@ function Tracker({ hasGa, hasFb, hasTt }: { hasGa: boolean; hasFb: boolean; hasT
   useEffect(() => {
     const qs = searchParams?.toString();
     const url = pathname + (qs ? `?${qs}` : '');
+
+    // Tag Manager hears about every route change, whether or not any
+    // of the three pixels below is configured. A GTM-only setup still
+    // gets a complete pageview stream.
+    pushEvent('page_view', {
+      page_path: url,
+      page_location: window.location.href,
+      page_title: document.title,
+    });
 
     if (hasGa && typeof window.gtag === 'function') {
       window.gtag('event', 'page_view', {

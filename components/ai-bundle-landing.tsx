@@ -388,7 +388,12 @@ export async function AiBundleLanding({
       </section>
 
       {/* ═════════════════  VALUE RECAP  ═════════════════ */}
-      <section className="px-4 py-16 sm:py-24">
+      {/* id="pricing" is what <LandingTracker> watches for, so this
+          anchor is the thing that makes `pricing_viewed` fire. Without
+          it the observer attaches to nothing and the event never
+          reaches GA4, Meta or the dataLayer — the funnel loses its
+          clearest "they got as far as the price" signal. */}
+      <section id="pricing" className="px-4 py-16 sm:py-24 scroll-mt-16">
         <div className="container mx-auto max-w-2xl">
           <div className="text-center mb-8">
             <h2 className="font-display text-2xl sm:text-4xl font-extrabold mb-2">الحسبة كاملة</h2>

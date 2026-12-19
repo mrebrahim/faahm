@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from 'react';
 import { postServerEvent, getSessionEventId } from '@/lib/client-tracking';
+import { pushEvent } from '@/lib/gtm';
 
 /**
  * Landing-page funnel tracker. The platform-level pageview pings fire
@@ -42,6 +43,15 @@ export function LandingTracker({
     // Stable id used by BOTH client pixels and the server-side CAPI
     // call below so Meta / TikTok collapse them into one conversion.
     const eventId = getSessionEventId(viewEventName);
+
+    // Tag Manager gets the same moment, carrying the shared event id so
+    // a GTM-fired Meta tag can dedupe against the server CAPI call below
+    // exactly as the inline pixel does.
+    pushEvent('lp_view', {
+      event_id: eventId,
+      page_path: window.location.pathname,
+      page_title: document.title,
+    });
 
     try {
       if (typeof window.gtag === 'function') {
@@ -93,6 +103,11 @@ export function LandingTracker({
         firedPricing.current = true;
 
         const eventId = getSessionEventId('pricing_viewed');
+
+        pushEvent('pricing_viewed', {
+          event_id: eventId,
+          page_path: window.location.pathname,
+        });
 
         try {
           if (typeof window.gtag === 'function') {

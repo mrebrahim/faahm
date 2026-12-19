@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
+import { pushEvent } from '@/lib/gtm';
 
 type Props = {
   eventId: string;
@@ -34,6 +35,21 @@ export function PurchaseTracker({ eventId, value, currency, contentName, content
     if (window.__purchaseTracked[eventId]) return;
     window.__purchaseTracked[eventId] = true;
     fired.current = true;
+
+    // Tag Manager. The same double-fire guard above protects this, so
+    // a strict-mode remount or a back-navigation to the success page
+    // cannot push a second purchase onto the dataLayer.
+    pushEvent('purchase', {
+      event_id: eventId,
+      transaction_id: eventId,
+      value,
+      currency,
+      content_name: contentName,
+      content_ids: contentIds.length ? contentIds : [contentName],
+      items: contentIds.length
+        ? contentIds.map((id) => ({ item_id: id, item_name: contentName }))
+        : [{ item_id: contentName, item_name: contentName }],
+    });
 
     // GA4
     if (typeof window.gtag === 'function') {

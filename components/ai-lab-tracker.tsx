@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from 'react';
 import { postServerEvent, getSessionEventId } from '@/lib/client-tracking';
+import { pushEvent } from '@/lib/gtm';
 
 /**
  * Landing-page instrumentation.
@@ -35,6 +36,7 @@ export function AiLabTracker({ variant = 'default' }: { variant?: string }) {
     if (!firedView.current) {
       firedView.current = true;
       gtag?.('event', 'lp_view', { variant, source });
+      pushEvent('lp_view', { variant, source, page: 'ai-lab-landing' });
       // Mirrored to Meta CAPI with a stable id so the pixel and the
       // server event dedupe instead of double-counting.
       postServerEvent({
@@ -54,6 +56,7 @@ export function AiLabTracker({ variant = 'default' }: { variant?: string }) {
             if (e.isIntersecting && !firedPricing.current) {
               firedPricing.current = true;
               gtag?.('event', 'scroll_pricing', { variant });
+              pushEvent('scroll_pricing', { variant, page: 'ai-lab-landing' });
               postServerEvent({
                 eventName: 'pricing_viewed',
                 eventId: getSessionEventId('pricing_ai_lab'),
@@ -78,6 +81,7 @@ export function AiLabTracker({ variant = 'default' }: { variant?: string }) {
       const cta = el.dataset.trackCta;
       if (cta) {
         gtag?.('event', 'cta_click', { position: cta, variant });
+        pushEvent('cta_click', { position: cta, variant, page: 'ai-lab-landing' });
         return;
       }
 
@@ -86,6 +90,7 @@ export function AiLabTracker({ variant = 'default' }: { variant?: string }) {
       // open. Counting both would double every number.
       if (faq && !(el.closest('details') as HTMLDetailsElement | null)?.open) {
         gtag?.('event', 'faq_open', { question: faq, variant });
+        pushEvent('faq_open', { question: faq, variant, page: 'ai-lab-landing' });
       }
     };
 

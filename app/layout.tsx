@@ -3,6 +3,7 @@ import { Cairo, Tajawal } from 'next/font/google';
 import './globals.css';
 import { APP_NAME, APP_TAGLINE, APP_URL } from '@/lib/constants';
 import { Analytics } from '@/components/analytics';
+import { GoogleTagManager, GoogleTagManagerNoscript } from '@/components/gtm';
 import { WhatsAppButton } from '@/components/whatsapp-button';
 import { ImpersonationBanner } from '@/components/impersonation-banner';
 import { LearnerCountBar } from '@/components/learner-count-bar';
@@ -81,6 +82,11 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <body className="font-sans min-h-screen bg-background text-foreground">
+        {/* Tag Manager loads first so a container tag can run before
+            the page paints. The other pixels sit at the end of the
+            body, where loading late costs them nothing. */}
+        <GoogleTagManager />
+        <GoogleTagManagerNoscript />
         {/* The sitewide promo banner is gone with the subscription it
             advertised. Prices now live on the pages that sell the
             product, not in a strip on top of every page. */}

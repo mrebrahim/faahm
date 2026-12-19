@@ -1,5 +1,6 @@
 import { headers } from 'next/headers';
 import { AnalyticsRouteTracker } from './analytics-route-tracker';
+import { resolveGtmId } from './gtm';
 
 /**
  * Server component: reads tracking IDs from process.env at request time
@@ -15,6 +16,19 @@ import { AnalyticsRouteTracker } from './analytics-route-tracker';
  *
  * Each pixel renders only when its ID is set; an unconfigured platform
  * is a no-op rather than a broken snippet.
+ *
+ * TAG MANAGER OVERLAP — read before adding a tag in the GTM UI.
+ *
+ * The container loads separately, from <GoogleTagManager/> in the root
+ * layout, and every event these pixels receive is also pushed onto the
+ * dataLayer by lib/gtm.ts. That means a platform fired from here can
+ * ALSO be fired from a GTM tag, and then each conversion is counted
+ * twice. Doubled numbers are not just untidy: Meta and TikTok bid on
+ * them, so the spend follows a conversion rate that is not real.
+ *
+ * One source per platform. To move GA4, Meta or TikTok into GTM, clear
+ * its env var below and rebuild — the snippet disappears, the dataLayer
+ * push stays, and the GTM tag becomes the only sender.
  */
 export function Analytics() {
   // headers() opts this component into per-request rendering, so the env
@@ -96,7 +110,11 @@ export function Analytics() {
         />
       )}
 
-      {(gaId || fbId || ttId) && (
+      {/* Also rendered for a GTM-only setup: the tracker pushes every
+          route change onto the dataLayer regardless of which pixels
+          are configured, so turning the three env vars off and letting
+          Tag Manager own the tags still yields a full pageview stream. */}
+      {(gaId || fbId || ttId || resolveGtmId()) && (
         <AnalyticsRouteTracker hasGa={!!gaId} hasFb={!!fbId} hasTt={!!ttId} />
       )}
     </>

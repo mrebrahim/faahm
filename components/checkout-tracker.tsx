@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from 'react';
 import { postServerEvent } from '@/lib/client-tracking';
+import { pushEvent } from '@/lib/gtm';
 
 type Props = {
   eventId: string;
@@ -51,6 +52,18 @@ export function CheckoutTracker({
     if (window.__checkoutTracked[eventId]) return;
     window.__checkoutTracked[eventId] = true;
     fired.current = true;
+
+    // Tag Manager. `step` rides along so a GTM trigger can separate the
+    // picker page from each offline payment page without new code.
+    pushEvent('begin_checkout', {
+      event_id: eventId,
+      transaction_id: eventId,
+      value,
+      currency,
+      checkout_step: step,
+      content_name: contentName,
+      content_ids: contentIds.length ? contentIds : [contentName],
+    });
 
     // GA4 — begin_checkout follows the recommended-events schema.
     if (typeof window.gtag === 'function') {
